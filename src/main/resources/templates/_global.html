@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html class="h-100" th:fragment="global (titulo, contenido)"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+<title th:replace="${titulo}">Titulo</title>
+<meta charset="UTF-8" viewport="width=device-width, initial-scale=1.0">
+<base th:href="@{/}">
+<link href="css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="h-100 d-flex flex-column min-vh-100  ">
+	<header>
+
+		<nav class="navbar navbar-expand-lg navbar-light bg-light">
+			<div class="container-fluid">
+				<a class="navbar-brand" th:href="@{/}">Amazonia</a>
+				<button class="navbar-toggler" type="button"
+					data-bs-toggle="collapse" data-bs-target="#navbarNav"
+					aria-controls="navbarNav" aria-expanded="false"
+					aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+				<div class="collapse navbar-collapse" id="navbarNav">
+					<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+						<li th:each="c: ${categorias}" class="nav-item"><a
+							class="nav-link" href="#" th:href="@{/(idCategoria=${c.id})}"
+							th:text="${c.nombre}">Informática</a></li>
+					</ul>
+					<ul class="navbar-nav mb-2 mb-lg-0">
+				
+						<li class="nav-item" sec:authorize="hasRole('ADMIN')"><a
+							class="nav-link" th:href="@{/admin}" href="admin/index">Admin</a></li>
+						<li class="nav-item" sec:authorize="!isAuthenticated()"><a
+							class="nav-link" th:href="@{/login}" href="admin/index">Login</a></li>
+						<li class="nav-item" sec:authorize="isAuthenticated()"><form
+								th:action="@{/logout}" method="post">
+								<button class="nav-link">Logout</button>
+							</form></li>
+						<li class="nav-item nav-link" sec:authorize="isAuthenticated()"
+							sec:authentication="principal.nombre">Name</li>
+
+						<li class="nav-item nav-link" data-bs-toggle="offcanvas"
+							href="#offcanvasRight" role="button"  >🛒</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+
+	<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight"
+		aria-labelledby="offcanvasRightLabel">
+		<div class="offcanvas-header">
+			<h5 id="offcanvasRightLabel">Carrito</h5>
+			<button type="button" class="btn-close text-reset"
+				data-bs-dismiss="offcanvas" aria-label="Close"></button>
+		</div>
+		<div class="offcanvas-body">
+			<div th:if="${#lists.isEmpty(carrito.productos)}">
+				<p>El carrito está vacío.</p>
+			</div>
+			<div th:unless="${#lists.isEmpty(carrito.productos)}">
+				<ul class="list-group">
+					<li class="list-group mb-2"
+						th:each="producto : ${carrito.productos}">
+						<div class="d-flex justify-content-between align-items-center">
+							<span th:text="${producto.nombre}">Nombre del producto</span> <span
+								th:text="${#numbers.formatCurrency(producto.precio)}">Precio</span>
+						</div>
+					</li>
+				</ul>
+				<div class="d-flex justify-content-between align-items-center mt-3">
+					<strong>Total:</strong> <strong
+						th:text="${#numbers.formatCurrency(carrito.total)}">Total</strong>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+
+	<div class="alert alert-warning alert-dismissible fade show "
+		role="alert" th:if="${param.error}">
+		<button type="button" class="btn-close" data-bs-dismiss="alert"
+			aria-label="Close"></button>
+		Por favor, introduce tus credenciales para iniciar sesión.
+	</div>
+	<div th:if="${param.logout}"
+		class="alert alert-success alert-dismissible fade show" role="alert">
+		Se ha cerrado la sesión correctamente
+		<button type="button" class="btn-close" data-bs-dismiss="alert"
+			aria-label="Close"></button>
+	</div>
+
+
+	<div
+		class="container justify-content-center align-items-center flex-grow-1 mt-4 mb-4">
+		<main th:replace="${contenido}">
+			<p>Contenido</p>
+		</main>
+	</div>
+	<footer class="p-2 text-center bg-light mt-auto"> &copy; 2025
+		Amazonia </footer>
+	<script src="js/bootstrap.bundle.min.js"></script>
+	
+</body>
+</html>

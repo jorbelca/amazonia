@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html th:replace="~{_global :: global(~{::title}, ~{::main})}"
+	xmlns:th="http://www.thymeleaf.org">
+
+
+<title>Amazonia: Crear Producto</title>
+<main class="d-flex justify-content-center">
+	<form action="" th:action="@{/admin/guardar}" th:object="${producto}"
+		method="post" class="w-50">
+		<input type="hidden" th:field="*{id}">
+		<div
+			th:replace="_fragments :: labelInput('Nombre','nombre',true,'text',null)"></div>
+		<div
+			th:replace="_fragments :: labelInput('Descripcion','descripcion',true,'text',null)"></div>
+		<div
+			th:replace="_fragments :: labelInput('Caracteristicas','caracteristicas',true,'textarea',null)"></div>
+
+		<div
+			th:replace="_fragments :: labelInput('Precio','precio',true,'number',null)"></div>
+		<div
+			th:replace="_fragments :: labelInput('Categoria','categoria',true,'select',${categorias})"></div>
+
+
+		<button type="submit" class="btn btn-primary">Guardar</button>
+
+
+
+
+
+	</form>
+
+</main>
+</html>

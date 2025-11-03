@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html th:replace="~{_global :: global(~{::title}, ~{::main})}"
+	xmlns:th="http://www.thymeleaf.org">
+
+
+<title>Amazonia: admin</title>
+<main class="d-flex justify-content-center align-items-center flex-column">
+	<table class="table table-hover table-striped table-bordered">
+		<caption class="caption-top"><h3>Gestión de productos</h3></caption>
+		<thead class="table-secondary">
+			<tr>
+				<th>Id</th>
+				<th>Categoria</th>
+				<th>Nombre</th>
+				<th class="text-end">Precio</th>
+				<th>Opciones</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="producto: ${productos}" th:object="${producto}">
+				<th th:text="*{id}">5</th>
+				<td th:text="*{categoria.nombre}">Electrodomésticos</td>
+				<td th:text="*{nombre}">Nevera</td>
+				<td th:text="*{#numbers.formatCurrency(precio)}" class="text-end">234,56 €</td>
+				<td> 
+					
+					<a class="btn btn-sm btn-primary" th:href="@{/admin/editar/{id}(id=${producto.id})}">Editar</a>
+					<a class="btn btn-sm btn-danger" th:href="@{/admin/eliminar/{id}(id=${producto.id})}">Borrar</a>
+				</td>
+			</tr>
+		</tbody>
+		<tfoot class="table-secondary">
+			<tr>
+				<td colspan="4"></td>
+				<td>
+					<a class="btn btn-sm btn-info" href="admin/crear">Crear</a>
+				</td>
+			</tr>
+		</tfoot>
+	</table>
+	 <br><br>
+	
+	<table class="table table-hover  table-bordered">
+	<caption class="caption-top"><h3>Usuarios</h3></caption>
+		<thead class="table-secondary">
+			<tr>
+				<th>Id</th>
+				<th>Nombre</th>
+				<th>Rol</th>
+				<th>Acciones</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="usuario: ${usuarios}" th:object="${usuario}">
+				<th th:text="*{id}">1</th>
+				<td th:text="*{nombre}">Test</td>
+				<td th:text="*{rol}">Test_rol</td>
+				<td> 
+					<a class="btn btn-sm btn-primary" th:href="@{/admin/editarUsuario/{id}(id=${usuario.id})}">Editar</a>
+					<a class="btn btn-sm btn-danger" th:href="@{/admin/eliminarUsuario/{id}(id=${usuario.id})}">Borrar</a>
+				</td>
+			</tr>
+		</tbody>
+		<tfoot class="table-secondary">
+			<tr>
+				<td colspan="3"></td>
+				<td>
+					<a class="btn btn-sm btn-info" href="admin/crearUsuario">Crear</a>
+				</td>
+			</tr>
+		</tfoot>
+	</table>
+</main>
+</html>

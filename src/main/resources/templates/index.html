@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html th:replace="~{_global :: global(~{::title}, ~{::main})}"
+	xmlns:th="http://www.thymeleaf.org">
+
+
+<title>Amazonia: listado</title>
+<main class="d-flex justify-content-center">
+	<div
+		class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 row-cols-xxl-6 g-4">
+		<div th:each="producto: ${productos}" th:object="${producto}"
+			class="col">
+			<div class="card h-100 ">
+				<img th:src="${'https://prd.place/400/200?'+ producto.id}"
+					src="https://prd.place/400/300" class="card-img-top" alt="...">
+				<div class="card-body">
+					<h5 class="card-title" th:text="*{nombre}">Nombre Producto</h5>
+					<p class="card-text" th:text="*{descripcion}">Descripcion</p>
+					<p class="card-text text-end fw-bold"
+						th:text="*{#numbers.formatCurrency(precio)}">1.234 €</p>
+					<p class="card-text">
+						<a class="btn btn-primary w-100 "
+							href="detalle.html" th:href="@{/detalle(id=${producto.id})}">Ver
+							producto</a>
+					</p>
+				</div>
+				<div
+					class="card-footer d-flex justify-content-between align-items-center">
+
+					<small class="text-muted text-end fw-bold"
+						th:text="*{categoria.nombre}">Informatica</small> <span> 
+						<a
+						class="btn" href="index.html" th:href="@{/carrito(id=${producto.id})}" >
+							🛒 </a>
+					</span>
+
+				</div>
+			</div>
+		</div>
+	</div>
+</main>
+</html>

@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+
+<div class="row mb-3"
+	th:fragment="labelInput(etiqueta, nombre, conVinculo, tipo, opciones)">
+	<label th:for="${nombre}" class="form-label fw-bold"
+		th:text="${etiqueta}">ETIQUETA</label>
+	
+	<div th:if="${!conVinculo}" class="col-sm">
+	<input class="form-control" th:id="${nombre}" th:name="${nombre}"
+			type="text" th:attr="type=${tipo}">
+	</div>
+	
+	<div th:if="${conVinculo}" class="col-sm">
+	  <th:block th:switch="${tipo}">
+	  <select th:case="'select'" class="form-select" th:field="*{__${nombre}__}"
+      	            th:classappend="${#fields.hasErrors(nombre)} ? 'is-invalid'">
+      	            <option  th:each="opcion : ${opciones} ?: ${#lists.emptyList()}"
+      	            th:value="${opcion.id}"
+      	                th:text="${opcion.nombre}">Opción</option>
+      	        </select>
+	  
+	  
+	  
+	  	<textarea th:case="'textarea'" class="form-control" th:field="*{__${nombre}__}"
+	  	            th:classappend="${#fields.hasErrors(nombre)} ? 'is-invalid'"></textarea>
+	  	            
+		<input th:case="*" class="form-control" th:field="*{__${nombre}__}" type="text"
+			th:attr="type=${tipo}"
+			th:classappend="${#fields.hasErrors(__nombre__)} ? 'is-invalid'">
+			        </th:block>
+		<div th:errors="*{__${nombre}__}" class="invalid-feedback"></div>
+	</div>
+</div>
+
+</html>

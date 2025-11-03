@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html th:replace="~{_global :: global(~{::title}, ~{::main})}"
+	xmlns:th="http://www.thymeleaf.org">
+
+
+<title>Amazonia: listado</title>
+<main class="d-flex justify-content-center">
+	<div class="card mb-3" style="max-width: 540px;"
+		th:object="${producto}">
+		<div class="row g-0">
+			<div class="col-md-4">
+				<img src="https://prd.place/600/800" class="img-fluid rounded-start"
+					alt="">
+			</div>
+			<div class="col-md-8">
+				<div class="card-body">
+					<h5 class="card-title" th:text="*{nombre}">Producto</h5>
+					<p class="card-text" th:text="*{descripcion}">Descripcion</p>
+					<div class="card-text" th:text="*{caracteristicas}">
+						Caracteristicas
+						<ul>
+							<li>Pantalla superbrillante</li>
+
+						</ul>
+						
+					</div>
+
+					<p class="text-body-secondary fw-bold"
+						th:text="*{#numbers.formatCurrency(precio)}">1.000€</p>
+						<a href="index.html" th:href="@{/carrito(id=${producto.id})}" class="link-secondary">Comprar</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</main>
+</html>
